@@ -1,3 +1,7 @@
+# datapond 0.1.1.9000 (development)
+
+* Development version following the CRAN 0.1.1 release; no user-facing changes yet.
+
 # datapond 0.1.1
 
 * `dp_update()` no longer treats an untracked legacy copy as current merely
