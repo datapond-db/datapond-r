@@ -18,9 +18,9 @@ Install the released package from [CRAN](https://CRAN.R-project.org/package=data
 install.packages("datapond")
 ```
 
-CRAN version **0.1.0** was published on September 27, 2026. The development
-version **0.1.1** in this repository includes additional download fixes and
-resource controls that are not yet on CRAN. To use that version:
+CRAN version **0.1.1** was published on November 17, 2026; it includes the
+download fixes and resource controls listed in [NEWS.md](NEWS.md). To install
+the development version from this repository instead:
 
 ```r
 # install.packages("pak")
@@ -28,7 +28,7 @@ pak::pak("datapond-db/datapond-r")
 ```
 
 See the [CRAN check results](https://cran.r-project.org/web/checks/check_results_datapond.html)
-and [development changes](NEWS.md).
+and [changes](NEWS.md).
 
 ## Quick start
 
@@ -72,16 +72,8 @@ dp_disconnect(con)
 
 ## Bound query resources
 
-For released CRAN 0.1.0, set limits immediately after attachment and before a query:
-
-```r
-con <- datapond::dp_connect("onet")
-DBI::dbExecute(con, "SET memory_limit='128MiB'; SET threads=1; SET max_temp_directory_size='0B'")
-DBI::dbGetQuery(con, "SELECT onet_soc_code, title FROM occupation_data ORDER BY onet_soc_code LIMIT 5")
-datapond::dp_disconnect(con)
-```
-
-These limits cover DuckDB's buffer pool, not all R allocations. With spill disabled, larger queries can fail. In development 0.1.1, pass settings before remote attachment:
+Since 0.1.1 (on CRAN), pass settings with `config =`; they take effect before
+any database is attached:
 
 ```r
 con <- dp_connect("eoir", config = list(
@@ -94,10 +86,19 @@ dp_disconnect(con)
 ```
 
 Set `options(datapond.duckdb_config = list(...))` to use the same settings for
-later connections. DuckDB's memory limit does not cover all R allocations;
-leave desktop headroom and enough disk space for spill files and downloads.
-CRAN 0.1.0 users can set DuckDB resource settings with `DBI::dbExecute()` after
-connecting, or install the development version for configuration at startup.
+later connections. These limits cover DuckDB's buffer pool, not all R
+allocations; leave desktop headroom and enough disk space for spill files and
+downloads. With spill disabled, larger queries can fail at the limit.
+
+On the older CRAN 0.1.0, `config =` is not available; set limits immediately
+after attachment and before a query:
+
+```r
+con <- datapond::dp_connect("onet")
+DBI::dbExecute(con, "SET memory_limit='128MiB'; SET threads=1; SET max_temp_directory_size='0B'")
+DBI::dbGetQuery(con, "SELECT onet_soc_code, title FROM occupation_data ORDER BY onet_soc_code LIMIT 5")
+datapond::dp_disconnect(con)
+```
 
 ## Local copies
 
@@ -112,11 +113,11 @@ dp_update("dol-visas")                       # compare with the published remote
 
 File size describes disk storage, not RAM. Allow room for the new file, temporary download bytes and any existing copy. Close connections to a local file before updating it, especially on Windows.
 
-In development 0.1.1, an explicit `dp_update()` re-downloads a legacy copy
+Since 0.1.1 (on CRAN), an explicit `dp_update()` re-downloads a legacy copy
 without a usable identity sidecar, even if its local timestamp is newer than
 the registry date. A timestamp does not prove which source revision it contains.
 If the transfer or validation fails, the existing local copy is preserved.
-This correction is not in CRAN 0.1.0.
+This correction is not in the older CRAN 0.1.0.
 
 Set `options(datapond.data_dir = "~/.datapond")` to share downloads with the
 Python package.
