@@ -26,8 +26,8 @@ attach_sql <- function(con, source, alias) {
 #'   `threads`, `temp_directory`, and `max_temp_directory_size` to bound query
 #'   resources. Values must be non-missing scalars and are converted to strings
 #'   for DuckDB. DuckDB's memory limit does not include all R allocations.
-#'   This argument was introduced in development version 0.1.1 and is not in
-#'   CRAN 0.1.0. With CRAN 0.1.0, set query limits after connecting using
+#'   This argument was introduced in version 0.1.1 (on CRAN) and is not in
+#'   the older CRAN 0.1.0. With 0.1.0, set query limits after connecting using
 #'   [DBI::dbExecute()], or use a direct DuckDB connection for startup limits.
 #' @return A `duckdb_connection` (a `DBIConnection`). Close it with
 #'   [dp_disconnect()].
