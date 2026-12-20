@@ -2,6 +2,8 @@
 
 ## datapond 0.1.1
 
+CRAN release: 2026-11-17
+
 - [`dp_update()`](https://datapond-db.github.io/datapond-r/reference/dp_update.md)
   no longer treats an untracked legacy copy as current merely because
   its local timestamp is later than the registry date. A missing,
