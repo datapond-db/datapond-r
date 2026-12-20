@@ -1,5 +1,10 @@
 # Changelog
 
+## datapond 0.1.1.9000 (development)
+
+- Development version following the CRAN 0.1.1 release; no user-facing
+  changes yet.
+
 ## datapond 0.1.1
 
 CRAN release: 2026-11-17
